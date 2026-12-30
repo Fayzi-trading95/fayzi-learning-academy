@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251f">
+<title>Trading Learning Academy — Gold & Silver</title>
+<style>
+:root{--bg:#f4f7f5;--panel:#fff;--ink:#17231f;--muted:#63716b;--line:#dce5df;--green:#176b4a;--green2:#e7f4ed;--gold:#b88725;--red:#a33d37;--shadow:0 8px 26px #183b2b12}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,#10251f,#1b5941);color:#fff;padding:26px 18px 22px}
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+header h1{font-size:clamp(25px,5vw,38px);line-height:1.2;margin:4px 0 10px}
+header p{color:#d9e9df;margin:0;max-width:720px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b7d8c5;font-weight:700}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 0;position:sticky;top:0;background:#f4f7f5;z-index:5}
+nav button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:10px 13px;font-weight:650;white-space:nowrap;cursor:pointer}
+nav button.active,.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+main{padding:12px 0 50px}
+.view{display:none}
+.view.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h2,.card h3{margin:0 0 8px;line-height:1.35}
+.muted{color:var(--muted)}
+.tag{display:inline-block;background:var(--green2);color:var(--green);padding:3px 9px;border-radius:30px;font-size:12px;font-weight:700;margin:2px}
+.stat{font-size:28px;font-weight:800;color:var(--green)}
+.progress{height:9px;background:#e6ede8;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--green);width:0}
+.module{border:1px solid var(--line);border-radius:12px;padding:13px;margin:9px 0;background:#fff}
+.module summary{cursor:pointer;font-weight:750}
+.module p{margin:9px 0}
+.lesson{padding:12px;background:#f7faf8;border-radius:10px;margin:10px 0}
+ul{padding-left:22px}
+li{margin:4px 0}
+.callout{border-left:4px solid var(--gold);background:#fff8e9;padding:12px 14px;border-radius:8px;margin:12px 0}
+.good{color:var(--green);font-weight:700}
+.bad{color:var(--red);font-weight:700}
+.option{display:block;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0;cursor:pointer;color:var(--ink)}
+.option.selected{border:2px solid var(--green);background:var(--green2)}
+.option:disabled{cursor:default}
+textarea,input,select{font:inherit;width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.small{font-size:13px}
+.hidden{display:none!important}
+.lesson h3{margin-top:0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){header{padding-top:20px}.card{padding:14px}nav button{padding:9px 11px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="eyebrow">Personal learning workspace</div>
+<h1>Trading Learning Academy</h1>
+<p>Gold (XAU/USD) ও Silver (XAG/USD) — Beginner থেকে Advanced। বাংলা ব্যাখ্যা, English Trading Terms, বাস্তব চার্ট অনুশীলন ও প্রতিদিন ৫টি প্রশ্ন।</p>
+<div style="margin-top:14px">
+<span class="tag">বাংলা + English Terms</span>
+<span class="tag">Gold & Silver</span>
+<span class="tag">Self-paced</span>
+</div>
+</div>
+</header>
+<div class="wrap">
+<nav>
+<button class="active" data-tab="home">ড্যাশবোর্ড</button>
+<button data-tab="course">সম্পূর্ণ কোর্স</button>
+<button data-tab="lesson">আজকের পাঠ</button>
+<button data-tab="quiz">আজকের ৫ প্রশ্ন</button>
+<button data-tab="notes">আমার নোট</button>
+<button data-tab="progress">অগ্রগতি</button>
+<button data-tab="archive">আগের প্রশ্ন</button>
+</nav>
+<main>
+<section id="home" class="view active">
+<div class="grid">
+<div class="card"><div class="muted">কোর্সের পরিধি</div><div class="stat">১১</div>টি মডিউল</div>
+<div class="card"><div class="muted">আজকের অনুশীলন</div><div class="stat" id="homeDone">০/৫</div>টি প্রশ্ন সম্পন্ন</div>
+<div class="card"><div class="muted">সর্বমোট কুইজ সঠিক</div><div class="stat" id="homeScore">০</div>টি উত্তর</div>
+</div>
+<div class="card">
+<h2>আজকের শেখার লক্ষ্য</h2>
+<p>আজ আমরা <b>Support & Resistance Zone</b> শিখব। Candlestick-এর মৌলিক ধারণা অনুশীলনের পর এটি পরবর্তী গুরুত্বপূর্ণ ধাপ।</p>
+<div class="lesson"><b>আজকের মূল ধারণা:</b> Support ও Resistance সাধারণত নির্দিষ্ট একটি দাম নয়; এগুলো এমন Price Area যেখানে অতীতে ক্রেতা বা বিক্রেতার প্রতিক্রিয়া দেখা গেছে।</div>
+<button class="btn primary" onclick="showTab('lesson')">আজকের পাঠ শুরু করুন →</button>
+</div>
+<div class="card">
+<h2>কীভাবে এগোবে</h2>
+<ol>
+<li>পাঠটি পড়বে এবং উদাহরণ বুঝবে।</li>
+<li>চার্টে নিজে Zone চিহ্নিত করবে।</li>
+<li>প্রতিদিন ৫টি প্রশ্নের উত্তর দেবে।</li>
+<li>ভুলের ব্যাখ্যা পড়ে নোট রাখবে।</li>
+</ol>
+</div>
+<div class="card">
+<h2>তোমার আগের অনুশীলন</h2>
+<p>সাম্প্রতিক Candlestick অনুশীলনে ৫/৫ এবং আগের একটি অনুশীলনে ৪/৫ ছিল। তাই পরবর্তী পাঠ হিসেবে Support & Resistance নেওয়া হয়েছে।</p>
+<span class="tag">Candlestick Foundation</span>
+<span class="tag">Next: S/R Zones</span>
+</div>
+</section>
+<section id="course" class="view">
+<div class="card">
+<h2>সম্পূর্ণ A–Z Learning Roadmap</h2>
+<p class="muted">প্রতিটি মডিউলে ধারণা, সংজ্ঞা, চার্টে শনাক্ত করার নিয়ম, উদাহরণ, সাধারণ ভুল এবং অনুশীলন থাকবে। নিচের মডিউলগুলো ধাপে ধাপে খুলে পড়ো।</p>
+</div>
+<div id="modules"></div>
+</section><section id="lesson" class="view">
+<div class="card">
+<span class="tag">Module 4 · Beginner → Intermediate</span>
+<h2>Lesson 01: Support & Resistance Zones</h2>
+<p class="muted">সময়: ২০–৩০ মিনিট · প্রয়োগ: XAU/USD ও XAG/USD</p>
+<h3>১. Support কী?</h3>
+<p><b>Support</b> হলো চার্টের এমন একটি Price Area যেখানে দাম নিচে নামার পর ক্রেতাদের (Buyers) আগ্রহ বা চাহিদা বেড়ে দাম থামতে বা ঘুরে দাঁড়াতে পারে।</p>
+<div class="lesson"><b>উদাহরণ:</b> Gold বারবার ২,৬০০–২,৬১০ এলাকার কাছে নেমে ক্রেতার প্রতিক্রিয়া পেলে ওই এলাকাকে সম্ভাব্য Support Zone হিসেবে পর্যবেক্ষণ করা যায়। এটি নিশ্চিত Buy Signal নয়।</div>
+<h3>২. Resistance কী?</h3>
+<p><b>Resistance</b> হলো এমন একটি Price Area যেখানে দাম ওপরে উঠলে বিক্রেতাদের (Sellers) চাপ বাড়তে পারে এবং দাম থামতে বা নিচে ফিরতে পারে।</p>
+<div class="lesson"><b>উদাহরণ:</b> Silver বারবার ৩০.০০–৩০.২০ এলাকার কাছে উঠে দুর্বল হলে সেটি সম্ভাব্য Resistance Zone হতে পারে।</div>
+<h3>৩. Zone বনাম Exact Line</h3>
+<p>বাজার সব সময় একই দামে ঘুরে দাঁড়ায় না। Spread, volatility এবং market orders-এর কারণে প্রতিক্রিয়া কিছুটা বিস্তৃত এলাকায় হতে পারে। তাই একটিমাত্র সরু রেখার বদলে <b>Zone</b> চিহ্নিত করা অনেক সময় বাস্তবসম্মত।</p>
+<h3>৪. কীভাবে Zone চিহ্নিত করবে?</h3>
+<ol>
+<li>প্রথমে H4 বা Daily চার্টে বড় Swing High ও Swing Low দেখো।</li>
+<li>যে Price Area থেকে একাধিকবার শক্তিশালী প্রতিক্রিয়া এসেছে, সেটি চিহ্নিত করো।</li>
+<li>ক্যান্ডেলের Wick ও Body—দুটিই বিবেচনা করো।</li>
+<li>Zone অতিরিক্ত চওড়া কোরো না; আবার অযথা সরুও না।</li>
+<li>পরে H1 বা M15-এ এসে Entry Signal খুঁজতে পারো।</li>
+</ol>
+<h3>৫. Strong Zone-এর সম্ভাব্য বৈশিষ্ট্য</h3>
+<ul>
+<li>সেখান থেকে শক্তিশালী Impulse Move হয়েছে।</li>
+<li>একাধিকবার স্পষ্ট প্রতিক্রিয়া দেখা গেছে।</li>
+<li>Higher Timeframe-এ Zone-টি দৃশ্যমান।</li>
+<li>Price Action বা Volume দিয়ে প্রতিক্রিয়া সমর্থিত।</li>
+</ul>
+<h3>৬. Role Reversal</h3>
+<p>কোনো Resistance শক্তভাবে Break হলে পরবর্তী সময়ে সেটি Support হিসেবে কাজ করতে পারে। একইভাবে Support ভেঙে গেলে সেটি Resistance হতে পারে। তবে প্রতিটি Breakout-এ Role Reversal ঘটে না; Retest ও Price Confirmation দেখা জরুরি।</p>
+<h3>৭. Breakout, False Breakout ও Retest</h3>
+<ul>
+<li><b>Breakout:</b> দাম গুরুত্বপূর্ণ Zone-এর বাইরে গিয়ে গ্রহণযোগ্যভাবে অবস্থান করে।</li>
+<li><b>False Breakout:</b> দাম Zone-এর বাইরে গেলেও দ্রুত ভেতরে ফিরে আসে।</li>
+<li><b>Retest:</b> Breakout-এর পর দাম ভাঙা Zone-এ ফিরে এসে সেটিকে পরীক্ষা করে।</li>
+</ul>
+<div class="callout"><b>সতর্কতা:</b> শুধু Zone স্পর্শ করলেই Buy/Sell নয়। Candle Close, Market Structure, Momentum, News Risk এবং Stop Loss—সব বিবেচনা করতে হবে।</div>
+<h3>৮. চার্টে অনুশীলন</h3>
+<p>TradingView বা তোমার চার্টে XAU/USD-এর H4 চার্ট খোলো। গত কয়েক দিনের একটি স্পষ্ট Swing Low এবং Swing High খুঁজে দুইটি Zone আঁকো। এরপর H1-এ দেখো দাম Zone-এ ফিরে এলে কী প্রতিক্রিয়া দেখায়।</p>
+<p class="muted small">এই সাইটে এখনো লাইভ চার্ট সংযুক্ত নেই; চার্ট অনুশীলন তোমার Trading Platform-এ করবে।</p>
+<button class="btn primary" onclick="showTab('quiz')">পাঠ শেষ — ৫টি প্রশ্ন দাও</button>
+</div>
+</section>
+<section id="quiz" class="view">
+<div class="card">
+<span class="tag">Daily Practice</span>
+<h2>আজকের ৫টি প্রশ্ন</h2>
+<p class="muted">প্রতিদিন নতুন করে অনুশীলন করো। উত্তর দেওয়ার পর ব্যাখ্যা দেখানো হবে।</p>
+<div class="progress"><span id="quizBar"></span></div>
+<p id="quizCount" class="small muted">০/৫ উত্তর দেওয়া হয়েছে</p>
+</div>
+<div id="quizArea" class="card"></div>
+</section>
+
+<section id="notes" class="view">
+  <div class="card">
+    <span class="tag">My Learning Notes</span>
+    <h2>আমার পড়াশোনার নোট</h2>
+    <p class="muted">গুরুত্বপূর্ণ বিষয় ও নিজের শেখা এখানে লিখে রাখো।</p>
+    <textarea id="noteInput" rows="6" placeholder="এখানে তোমার নোট লিখো..."></textarea>
+    <button class="btn primary" onclick="saveNote()">নোট সেভ করো</button>
+    <div id="savedNotes"></div>
+  </div>
+</section>
+
+<section id="progress" class="view">
+  <div class="card">
+    <span class="tag">My Progress</span>
+    <h2>আমার শেখার অগ্রগতি</h2>
+    <p>সম্পন্ন করা কুইজ:</p>
+    <h2 id="completedQuiz">0</h2>
+    <p>সঠিক উত্তর:</p>
+    <h2 id="correctAnswers">0</h2>
+    <div class="progress">
+      <span id="overallBar" style="width:0%"></span>
+    </div>
+    <p id="progressText" class="muted small">এখনো কোনো কুইজ সম্পন্ন হয়নি।</p>
+  </div>
+</section>
+
+<section id="archive" class="view">
+  <div class="card">
+    <span class="tag">Review Archive</span>
+    <h2>ভুল উত্তর ও পুরোনো অনুশীলন</h2>
+    <p class="muted">আগের কুইজে ভুল হওয়া প্রশ্নগুলো এখানে দেখা যাবে।</p>
+    <div id="wrongArchive"></div>
+  </div>
+</section>
+
+<script>
+const academyQuestions = [
+  {
+    q: "CPI-এর পূর্ণরূপ কী?",
+    options: [
+      "Consumer Price Index",
+      "Central Price Interest",
+      "Currency Price Indicator",
+      "Consumer Payment Index"
+    ],
+    answer: 0,
+    explanation: "CPI হলো Consumer Price Index। এটি ভোক্তা পর্যায়ের মূল্য পরিবর্তন পরিমাপ করে।"
+  },
+  {
+    q: "USD কোন দেশের মুদ্রা?",
+    options: ["যুক্তরাজ্য", "যুক্তরাষ্ট্র", "জাপান", "চীন"],
+    answer: 1,
+    explanation: "USD হলো United States Dollar।"
+  },
+  {
+    q: "সাধারণত মার্কিন ডলার শক্তিশালী হলে Gold-এর ওপর কী প্রভাব পড়ে?",
+    options: [
+      "Gold-এর দাম কমার চাপ তৈরি হতে পারে",
+      "Gold সবসময় বাড়ে",
+      "কোনো সম্পর্ক নেই",
+      "Gold বন্ধ হয়ে যায়"
+    ],
+    answer: 0,
+    explanation: "ডলার শক্তিশালী হলে অন্যান্য মুদ্রার ক্রেতাদের কাছে Gold ব্যয়বহুল হতে পারে। তবে আরও অনেক বিষয় কাজ করে।"
+  },
+  {
+    q: "Fundamental Analysis কী নিয়ে কাজ করে?",
+    options: [
+      "শুধু ক্যান্ডেল",
+      "অর্থনৈতিক খবর ও তথ্য",
+      "শুধু চার্টের রং",
+      "শুধু ট্রেডিং সময়"
+    ],
+    answer: 1,
+    explanation: "Fundamental Analysis অর্থনৈতিক তথ্য, সুদের হার, মুদ্রাস্ফীতি ও অন্যান্য বিষয় বিশ্লেষণ করে।"
+  },
+  {
+    q: "XAU/USD কী নির্দেশ করে?",
+    options: [
+      "রূপা বনাম ডলার",
+      "সোনা বনাম মার্কিন ডলার",
+      "তেল বনাম ডলার",
+      "ইউরো বনাম ডলার"
+    ],
+    answer: 1,
+    explanation: "XAU/USD হলো Gold-এর বিপরীতে মার্কিন ডলারের মূল্য।"
+  }
+];
+
+let currentQuestion = 0;
+let quizScore = 0;
+let quizFinished = false;
+let wrongAnswers = [];
+
+function showTab(id) {
+  document.querySelectorAll(".view").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  const target = document.getElementById(id);
+  if (target) target.classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const activeButton = document.querySelector(
+    'nav button[onclick*="' + id + '"]'
+  );
+  if (activeButton) activeButton.classList.add("active");
+
+  if (id === "progress") updateProgress();
+  if (id === "archive") showArchive();
+  if (id === "notes") loadNotes();
+}
+
+function startQuiz() {
+  currentQuestion = 0;
+  quizScore = 0;
+  quizFinished = false;
+  wrongAnswers = [];
+  showQuestion();
+}
+
+function showQuestion() {
+  const area = document.getElementById("quizArea");
+  const question = academyQuestions[currentQuestion];
+
+  if (!area || !question) return;
+
+  document.getElementById("quizCount").textContent =
+    (currentQuestion + 1) + "/5 প্রশ্ন";
+
+  document.getElementById("quizBar").style.width =
+    ((currentQuestion + 1) / 5 * 100) + "%";
+
+  area.innerHTML = `
+    <h3>প্রশ্ন ${currentQuestion + 1}: ${question.q}</h3>
+    <div id="answerOptions"></div>
+    <p id="answerFeedback"></p>
+    <button id="nextQuestion" class="btn primary" disabled>
+      পরের প্রশ্ন
+    </button>
+  `;
+
+  const options = document.getElementById("answerOptions");
+
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.style.display = "block";
+    button.style.width = "100%";
+    button.style.margin = "8px 0";
+    button.textContent = option;
+
+    button.onclick = () => checkAnswer(index);
+    options.appendChild(button);
+  });
+
+  document.getElementById("nextQuestion").onclick = nextQuestion;
+}
+
+function checkAnswer(selected) {
+  const question = academyQuestions[currentQuestion];
+  const buttons = document.querySelectorAll("#answerOptions button");
+
+  buttons.forEach(button => button.disabled = true);
+
+  const feedback = document.getElementById("answerFeedback");
+
+  if (selected === question.answer) {
+    quizScore++;
+    feedback.textContent = "সঠিক উত্তর! " + question.explanation;
+  } else {
+    feedback.textContent =
+      "ভুল উত্তর। সঠিক উত্তর: " +
+      question.options[question.answer] +
+      ". " + question.explanation;
+
+    wrongAnswers.push({
+      question: question.q,
+      correct: question.options[question.answer]
+    });
+  }
+
+  document.getElementById("nextQuestion").disabled = false;
+}
+
+function nextQuestion() {
+  currentQuestion++;
+
+  if (currentQuestion < academyQuestions.length) {
+    showQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+
+function finishQuiz() {
+  quizFinished = true;
+
+  let total = Number(localStorage.getItem("academyCompleted") || 0);
+  let correct = Number(localStorage.getItem("academyCorrect") || 0);
+
+  localStorage.setItem("academyCompleted", total + 1);
+  localStorage.setItem("academyCorrect", correct + quizScore);
+  localStorage.setItem("academyWrong", JSON.stringify(wrongAnswers));
+
+  document.getElementById("quizCount").textContent = "কুইজ শেষ";
+  document.getElementById("quizBar").style.width = "100%";
+
+  document.getElementById("quizArea").innerHTML = `
+    <h2>তোমার ফলাফল</h2>
+    <h1>${quizScore} / 5</h1>
+    <p>${quizScore >= 4 ? "অভিনন্দন! ভালো করেছো।" : "আরও অনুশীলন করো।"}</p>
+    <button class="btn primary" onclick="startQuiz()">আবার চেষ্টা করো</button>
+  `;
+
+  updateProgress();
+}
+
+function updateProgress() {
+  const completed = Number(localStorage.getItem("academyCompleted") || 0);
+  const correct = Number(localStorage.getItem("academyCorrect") || 0);
+
+  document.getElementById("completedQuiz").textContent = completed;
+  document.getElementById("correctAnswers").textContent = correct;
+
+  const percentage = completed
+    ? Math.min(100, Math.round(correct / (completed * 5) * 100))
+    : 0;
+
+  document.getElementById("overallBar").style.width = percentage + "%";
+  document.getElementById("progressText").textContent =
+    "সঠিক উত্তরের হার: " + percentage + "%";
+}
+
+function saveNote() {
+  const input = document.getElementById("noteInput");
+  const note = input.value.trim();
+
+  if (!note) {
+    alert("আগে তোমার নোট লিখো।");
+    return;
+  }
+
+  let notes = JSON.parse(localStorage.getItem("academyNotes") || "[]");
+  notes.push({
+    text: note,
+    date: new Date().toLocaleString("bn-BD")
+  });
+
+  localStorage.setItem("academyNotes", JSON.stringify(notes));
+  input.value = "";
+  loadNotes();
+  alert("নোট সেভ হয়েছে।");
+}
+
+function loadNotes() {
+  const notes = JSON.parse(localStorage.getItem("academyNotes") || "[]");
+  const area = document.getElementById("savedNotes");
+
+  if (!area) return;
+
+  area.innerHTML = "";
+
+  notes.forEach(note => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = note.text;
+
+    const date = document.createElement("small");
+    date.textContent = note.date;
+
+    card.appendChild(paragraph);
+    card.appendChild(date);
+    area.appendChild(card);
+  });
+}
+
+function showArchive() {
+  const area = document.getElementById("wrongArchive");
+  const wrong = JSON.parse(localStorage.getItem("academyWrong") || "[]");
+
+  if (!area) return;
+
+  area.innerHTML = "";
+
+  if (wrong.length === 0) {
+    area.textContent = "এখনো কোনো ভুল উত্তরের রেকর্ড নেই।";
+    return;
+  }
+
+  wrong.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const question = document.createElement("p");
+    question.textContent = item.question;
+
+    const answer = document.createElement("p");
+    answer.textContent = "সঠিক উত্তর: " + item.correct;
+
+    card.appendChild(question);
+    card.appendChild(answer);
+    area.appendChild(card);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  showTab("home");
+  updateProgress();
+  loadNotes();
+
+  const area = document.getElementById("quizArea");
+  if (area) {
+    area.innerHTML = `
+      <h3>আজকের ৫টি প্রশ্ন</h3>
+      <p>নিজের জ্ঞান যাচাই করতে কুইজ শুরু করো।</p>
+      <button class="btn primary" onclick="startQuiz()">
+        কুইজ শুরু করো
+      </button>
+    `;
+  }
+});
+</script>
+
+</body>
+</html>
